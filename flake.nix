@@ -23,6 +23,10 @@
               pkgs.texlive.combined.scheme-full
               pkgs.gnumake
             ];
+            # mkShellが設定する値があると\todayが1980年1月1日になる
+            shellHook = ''
+              unset SOURCE_DATE_EPOCH
+            '';
           };
         });
     };
